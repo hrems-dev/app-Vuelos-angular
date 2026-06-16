@@ -1,0 +1,155 @@
+.lista-reservas {
+  display: grid;
+  gap: 22px;
+}
+
+.reserva-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  box-shadow: 0 16px 35px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.reserva-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.12);
+}
+
+.reserva-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 24px;
+  background: linear-gradient(135deg, #eef6ff 0%, #f8fbff 100%);
+}
+
+.reserva-card-header > div {
+  min-width: 0;
+}
+
+.reserva-id {
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.reserva-vuelo {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.reserva-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  text-align: right;
+}
+
+.btn-ver {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  cursor: pointer;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn-ver:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.reserva-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+  gap: 14px;
+  padding: 22px 24px;
+  font-size: 0.94rem;
+  color: #334155;
+}
+
+.reserva-meta span {
+  display: block;
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.reserva-detalles {
+  background: #f8fafc;
+  padding: 22px 24px 24px;
+}
+
+.reserva-detalles h4 {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.pasajero-item {
+  margin-bottom: 18px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+}
+
+.pasajero-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.doc-badge {
+  background: #eef2ff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  color: #4338ca;
+}
+
+.equipaje-list {
+  display: grid;
+  gap: 10px;
+}
+
+.equipaje-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #e0f2fe;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  color: #1e3a8a;
+}
+
+.subtotal {
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.sin-equipaje,
+.sin-reservas {
+  color: #64748b;
+  font-style: italic;
+  padding: 14px 16px;
+}
+
+.sin-reservas {
+  background: #f8fafc;
+  border-radius: 18px;
+}

@@ -1,0 +1,185 @@
+<div class="container">
+
+  <!-- ═══════════════════ PASO: LISTA DE VUELOS ═══════════════════ -->
+  <ng-container *ngIf="paso === 'lista'">
+    <div class="page-header">
+      <h1>✈ Vuelos disponibles</h1>
+      <div class="order-controls">
+        <span class="label-orden">Ordenar por:</span>
+        <button
+          [class.active]="ordenActual === 'numero'"
+          (click)="cargarVuelos('numero')">
+          Número
+        </button>
+        <button
+          [class.active]="ordenActual === 'fecha'"
+          (click)="cargarVuelos('fecha')">
+          Fecha
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="cargandoVuelos" class="loading">Cargando vuelos...</div>
+
+    <div class="tabla-wrapper" *ngIf="!cargandoVuelos">
+      <table class="tabla-vuelos">
+        <thead>
+          <tr>
+            <th>N° Vuelo</th>
+            <th>Origen</th>
+            <th>Destino</th>
+            <th>Salida</th>
+            <th>Llegada</th>
+            <th>Precio</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of vuelos">
+            <td><strong>{{ v.numero }}</strong></td>
+            <td>{{ v.origen }}</td>
+            <td>{{ v.destino }}</td>
+            <td>{{ formatFecha(v.fecha_salida) }}</td>
+            <td>{{ formatFecha(v.fecha_llegada) }}</td>
+            <td class="precio">S/ {{ v.precio }}</td>
+            <td>
+              <button class="btn-reservar" (click)="seleccionarVuelo(v)">
+                Reservar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+
+  <!-- ═══════════════════ PASO: PASAJEROS Y EQUIPAJE ═══════════════════ -->
+  <ng-container *ngIf="paso === 'pasajeros' && vueloSeleccionado">
+
+    <div class="page-header">
+      <button class="btn-back" (click)="volverALista()">← Volver</button>
+      <h1>Datos de reserva</h1>
+    </div>
+
+    <!-- Resumen del vuelo seleccionado -->
+    <div class="vuelo-resumen">
+      <div class="vuelo-badge">{{ vueloSeleccionado.numero }}</div>
+      <div class="vuelo-info">
+        <span class="ruta">{{ vueloSeleccionado.origen }} → {{ vueloSeleccionado.destino }}</span>
+        <span class="fecha-info">{{ formatFecha(vueloSeleccionado.fecha_salida) }}</span>
+      </div>
+      <div class="precio-vuelo">S/ {{ vueloSeleccionado.precio }} / pasajero</div>
+    </div>
+
+    <!-- Cantidad de pasajeros -->
+    <div class="seccion">
+      <label class="seccion-label">Cantidad de pasajeros</label>
+      <div class="cant-control">
+        <button (click)="cantidadPasajeros = cantidadPasajeros > 1 ? cantidadPasajeros - 1 : 1; generarPasajeros()">−</button>
+        <input type="number" min="1" [(ngModel)]="cantidadPasajeros"
+               (ngModelChange)="generarPasajeros()"
+               class="cant-input">
+        <button (click)="cantidadPasajeros = cantidadPasajeros + 1; generarPasajeros()">+</button>
+      </div>
+    </div>
+
+    <!-- Bloques de pasajeros -->
+    <div class="pasajero-bloque" *ngFor="let p of pasajeros; let i = index">
+      <div class="pasajero-header">
+        <span class="pasajero-num">Pasajero {{ i + 1 }}</span>
+      </div>
+
+      <div class="campos-fila">
+        <div class="campo">
+          <label>Nombre completo</label>
+          <input type="text" [(ngModel)]="p.nombre" placeholder="Ej: Juan Pérez">
+        </div>
+        <div class="campo">
+          <label>Documento (DNI)</label>
+          <input type="text" [(ngModel)]="p.documento" placeholder="Ej: 12345678">
+        </div>
+      </div>
+
+      <!-- Equipaje del pasajero -->
+      <div class="equipaje-seccion">
+        <div class="equipaje-header">
+          <span>Equipaje</span>
+          <button class="btn-add-eq" (click)="agregarEquipaje(i)">+ Agregar</button>
+        </div>
+
+        <div *ngIf="p.equipajes.length === 0" class="sin-equipaje">
+          Sin equipaje adicional (solo equipaje de mano gratuito)
+        </div>
+
+        <div class="eq-fila" *ngFor="let eq of p.equipajes; let j = index">
+          <select [(ngModel)]="eq.equipajeId">
+            <option *ngFor="let e of equipajes" [value]="e.id">
+              {{ e.tamano }} — S/ {{ e.costo }}
+            </option>
+          </select>
+          <label>Cantidad</label>
+          <input type="number" min="1" [(ngModel)]="eq.cantidad" class="eq-cantidad">
+          <button class="btn-remove" (click)="quitarEquipaje(i, j)">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total estimado + confirmar -->
+    <div class="footer-reserva">
+      <div class="total-estimado">
+        <span>Total estimado:</span>
+        <strong>S/ {{ totalEstimado | number:'1.2-2' }}</strong>
+      </div>
+      <div *ngIf="errorEnvio" class="error-msg">{{ errorEnvio }}</div>
+      <button class="btn-confirmar" (click)="confirmarReserva()" [disabled]="enviando">
+        {{ enviando ? 'Enviando...' : 'Confirmar reserva' }}
+      </button>
+    </div>
+
+  </ng-container>
+
+  <!-- ═══════════════════ PASO: BOLETA ═══════════════════ -->
+  <ng-container *ngIf="paso === 'boleta' && boleta">
+    <div class="page-header">
+      <h1>✅ Reserva confirmada</h1>
+    </div>
+
+    <div class="boleta">
+      <div class="boleta-header">
+        <div>
+          <div class="boleta-id">Reserva #{{ boleta.id }}</div>
+          <div class="boleta-fecha">Creada: {{ formatFecha(boleta.creado) }}</div>
+        </div>
+        <div class="boleta-total-grande">S/ {{ boleta.total }}</div>
+      </div>
+
+      <div class="boleta-vuelo">
+        <strong>{{ boleta.vuelo.numero }}</strong>
+        {{ boleta.vuelo.origen }} → {{ boleta.vuelo.destino }}
+        <span class="fecha-vuelo-boleta">{{ formatFecha(boleta.vuelo.fecha_salida) }}</span>
+      </div>
+
+      <div class="pasajero-boleta" *ngFor="let p of boleta.pasajeros; let i = index">
+        <div class="pasajero-boleta-header">
+          <span>Pasajero {{ i + 1 }}: {{ p.nombre }}</span>
+          <span class="doc-badge">{{ p.documento }}</span>
+        </div>
+        <ul *ngIf="p.equipaje.length > 0">
+          <li *ngFor="let eq of p.equipaje">
+            {{ eq.equipaje.tamano }} × {{ eq.cantidad }}
+            <span class="subtotal-eq">S/ {{ eq.subtotal }}</span>
+          </li>
+        </ul>
+        <p *ngIf="p.equipaje.length === 0" class="sin-eq-text">Sin equipaje adicional</p>
+      </div>
+
+      <div class="boleta-total-row">
+        <span>Total oficial (calculado por el sistema)</span>
+        <strong>S/ {{ boleta.total }}</strong>
+      </div>
+    </div>
+
+    <button class="btn-nueva" (click)="nuevaReserva()">Nueva reserva</button>
+  </ng-container>
+
+</div>

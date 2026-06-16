@@ -1,0 +1,56 @@
+<div class="lista-reservas">
+  <ng-container *ngIf="reservas.length; else sinReservas">
+    <div class="reserva-card" *ngFor="let reserva of reservas">
+      <div class="reserva-card-header">
+        <div>
+          <div class="reserva-id">Reserva #{{ reserva.id }}</div>
+          <div class="reserva-vuelo">{{ obtenerTextoVuelo(reserva) }}</div>
+          <div class="reserva-mini-meta">
+            <span>Cliente: {{ obtenerClientePrincipal(reserva) }}</span>
+            <span>Total: S/ {{ reserva.total }}</span>
+          </div>
+        </div>
+        <button class="btn-ver" (click)="toggleDetalles(reserva)">
+          {{ isExpanded(reserva) ? "Ocultar detalles" : "Ver detalles" }}
+        </button>
+      </div>
+
+      <div class="reserva-meta" *ngIf="isExpanded(reserva)">
+        <span>Creada: {{ formatFecha(reserva.creado) }}</span>
+        <span>Documento: {{ obtenerDocumentoPrincipal(reserva) }}</span>
+        <span>Salida: {{ formatFecha(reserva.vuelo.fecha_salida) }}</span>
+      </div>
+
+      <div class="reserva-detalles" *ngIf="isExpanded(reserva)">
+        <h4>Pasajeros</h4>
+        <div
+          class="pasajero-item"
+          *ngFor="let pasajero of reserva.pasajeros; let i = index"
+        >
+          <div class="pasajero-header">
+            <span>{{ i + 1 }}. {{ pasajero.nombre }}</span>
+            <span class="doc-badge">{{ pasajero.documento }}</span>
+          </div>
+          <div
+            class="equipaje-list"
+            *ngIf="pasajero.equipaje.length > 0; else sinEquipaje"
+          >
+            <div class="equipaje-item" *ngFor="let item of pasajero.equipaje">
+              <span>{{ item.equipaje.tamano }} × {{ item.cantidad }}</span>
+              <span class="subtotal">S/ {{ item.subtotal }}</span>
+            </div>
+          </div>
+          <ng-template #sinEquipaje>
+            <div class="sin-equipaje">Sin equipaje adicional</div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #sinReservas>
+    <div class="sin-reservas">
+      No hay reservas guardadas aún. Realiza una búsqueda para ver las reservas.
+    </div>
+  </ng-template>
+</div>

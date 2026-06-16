@@ -1,0 +1,108 @@
+<div class="container">
+
+  <div class="page-header">
+    <h1>🔍 Buscar reserva</h1>
+  </div>
+
+  <!-- ═══════════ FORMULARIO ═══════════ -->
+  <ng-container *ngIf="estado === 'formulario' || estado === 'cargando'">
+    <div class="card-busqueda">
+      <p class="instruccion">
+        Ingresa el documento de identidad del pasajero y el número de vuelo para consultar una reserva existente.
+      </p>
+
+      <div class="campos">
+        <div class="campo">
+          <label>Documento de identidad</label>
+          <input
+            type="text"
+            [(ngModel)]="documento"
+            placeholder="Ej: 12345678"
+            [disabled]="estado === 'cargando'"
+            (keyup.enter)="buscar()">
+        </div>
+        <div class="campo">
+          <label>Número de vuelo</label>
+          <input
+            type="text"
+            [(ngModel)]="numeroVuelo"
+            placeholder="Ej: LA2034"
+            [disabled]="estado === 'cargando'"
+            (keyup.enter)="buscar()">
+        </div>
+      </div>
+
+      <button class="btn-buscar" (click)="buscar()" [disabled]="estado === 'cargando'">
+        {{ estado === 'cargando' ? 'Buscando...' : 'Buscar reserva' }}
+      </button>
+    </div>
+  </ng-container>
+
+  <!-- ═══════════ NO ENCONTRADO ═══════════ -->
+  <ng-container *ngIf="estado === 'no-encontrado'">
+    <div class="card-error">
+      <div class="error-icon">✗</div>
+      <h2>No se encontró la reserva</h2>
+      <p>No existe una reserva con el documento <strong>{{ documento }}</strong> y el vuelo <strong>{{ numeroVuelo }}</strong>.</p>
+      <p class="sugerencia">Verifica los datos e intenta nuevamente.</p>
+      <button class="btn-nueva" (click)="nuevaBusqueda()">Intentar de nuevo</button>
+    </div>
+  </ng-container>
+
+  <!-- ═══════════ RESULTADO / BOLETA ═══════════ -->
+  <ng-container *ngIf="estado === 'resultado' && reserva">
+
+    <!-- Alerta de fecha -->
+    <div class="alerta-fecha" [ngClass]="alertaColor">
+      <span class="alerta-icono">
+        <ng-container *ngIf="alertaColor === 'pasado'">🕐</ng-container>
+        <ng-container *ngIf="alertaColor === 'urgente'">🔴</ng-container>
+        <ng-container *ngIf="alertaColor === 'proximo'">🟡</ng-container>
+        <ng-container *ngIf="alertaColor === 'normal'">🟢</ng-container>
+      </span>
+      <div>
+        <strong>{{ alertaTexto }}</strong>
+        <span class="fecha-display">Salida: {{ formatFecha(reserva.vuelo.fecha_salida) }}</span>
+      </div>
+    </div>
+
+    <!-- Boleta -->
+    <div class="boleta">
+      <div class="boleta-header">
+        <div>
+          <div class="boleta-id">Reserva #{{ reserva.id }}</div>
+          <div class="boleta-fecha-creado">Creada: {{ formatFecha(reserva.creado) }}</div>
+        </div>
+        <div class="boleta-total">S/ {{ reserva.total }}</div>
+      </div>
+
+      <div class="boleta-vuelo">
+        <strong>{{ reserva.vuelo.numero }}</strong>
+        {{ reserva.vuelo.origen }} → {{ reserva.vuelo.destino }}
+        <span class="fecha-text">{{ formatFecha(reserva.vuelo.fecha_salida) }}</span>
+      </div>
+
+      <div class="pasajero-item" *ngFor="let p of reserva.pasajeros; let i = index">
+        <div class="pasajero-header-item">
+          <span>Pasajero {{ i + 1 }}: {{ p.nombre }}</span>
+          <span class="doc-badge">{{ p.documento }}</span>
+        </div>
+        <ul *ngIf="p.equipaje.length > 0">
+          <li *ngFor="let eq of p.equipaje">
+            {{ eq.equipaje.tamano }} × {{ eq.cantidad }}
+            <span class="subtotal">S/ {{ eq.subtotal }}</span>
+          </li>
+        </ul>
+        <p *ngIf="p.equipaje.length === 0" class="sin-eq">Sin equipaje adicional</p>
+      </div>
+
+      <div class="boleta-total-row">
+        <span>Total</span>
+        <strong>S/ {{ reserva.total }}</strong>
+      </div>
+    </div>
+
+    <button class="btn-nueva" (click)="nuevaBusqueda()">Nueva búsqueda</button>
+  </ng-container>
+
+</div>

@@ -1,0 +1,521 @@
+/* ── Layout base ── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #1a1a2e;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  flex: 1;
+}
+
+/* ── Controles orden ── */
+.order-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label-orden {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.order-controls button {
+  padding: 6px 16px;
+  border: 1.5px solid #3a86ff;
+  background: transparent;
+  color: #3a86ff;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.order-controls button.active,
+.order-controls button:hover {
+  background: #3a86ff;
+  color: #fff;
+}
+
+/* ── Tabla de vuelos ── */
+.tabla-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.tabla-vuelos {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.9rem;
+}
+
+.tabla-vuelos thead {
+  background: #1a1a2e;
+  color: #fff;
+}
+
+.tabla-vuelos th {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabla-vuelos td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.tabla-vuelos tbody tr:hover {
+  background: #f5f8ff;
+}
+
+.precio {
+  font-weight: 700;
+  color: #3a86ff;
+}
+
+.btn-reservar {
+  background: #3a86ff;
+  color: #fff;
+  border: none;
+  padding: 7px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.btn-reservar:hover {
+  background: #2563eb;
+}
+
+/* ── Vuelo resumen ── */
+.vuelo-resumen {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #1a1a2e;
+  color: #fff;
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.vuelo-badge {
+  background: #3a86ff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.vuelo-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ruta {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.fecha-info {
+  font-size: 0.82rem;
+  color: #aab4d6;
+  margin-top: 2px;
+}
+
+.precio-vuelo {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #7dd3fc;
+}
+
+/* ── Secciones y campos ── */
+.seccion {
+  margin-bottom: 20px;
+}
+
+.seccion-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.cant-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cant-control button {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #3a86ff;
+  background: #fff;
+  color: #3a86ff;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.cant-input {
+  width: 70px;
+  text-align: center;
+  padding: 7px;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* ── Bloques de pasajero ── */
+.pasajero-bloque {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+
+.pasajero-header {
+  margin-bottom: 14px;
+}
+
+.pasajero-num {
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.campos-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+  .campos-fila { grid-template-columns: 1fr; }
+}
+
+.campo label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.campo input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.campo input:focus {
+  border-color: #3a86ff;
+  outline: none;
+}
+
+/* ── Equipaje ── */
+.equipaje-seccion {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 12px;
+}
+
+.equipaje-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #444;
+}
+
+.btn-add-eq {
+  background: transparent;
+  border: 1.5px dashed #3a86ff;
+  color: #3a86ff;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.sin-equipaje {
+  font-size: 0.82rem;
+  color: #999;
+  font-style: italic;
+}
+
+.eq-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.eq-fila select {
+  flex: 1;
+  min-width: 160px;
+  padding: 7px 8px;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+.eq-fila label {
+  font-size: 0.82rem;
+  white-space: nowrap;
+  color: #555;
+}
+
+.eq-cantidad {
+  width: 60px;
+  padding: 7px;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.btn-remove {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+}
+
+/* ── Footer reserva ── */
+.footer-reserva {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  border-top: 2px solid #e5e7eb;
+  padding: 16px 0;
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.total-estimado {
+  flex: 1;
+  font-size: 1rem;
+  color: #555;
+}
+
+.total-estimado strong {
+  font-size: 1.4rem;
+  color: #1a1a2e;
+  margin-left: 8px;
+}
+
+.error-msg {
+  color: #ef4444;
+  font-size: 0.85rem;
+  flex-basis: 100%;
+}
+
+.btn-confirmar {
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-confirmar:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.btn-confirmar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Boleta ── */
+.boleta {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.boleta-header {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.boleta-id {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.boleta-fecha {
+  font-size: 0.82rem;
+  color: #aab4d6;
+  margin-top: 4px;
+}
+
+.boleta-total-grande {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+
+.boleta-vuelo {
+  padding: 14px 24px;
+  background: #eff6ff;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.boleta-vuelo strong {
+  background: #2563eb;
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 4px;
+}
+
+.fecha-vuelo-boleta {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.pasajero-boleta {
+  padding: 14px 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.pasajero-boleta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.doc-badge {
+  background: #f3f4f6;
+  color: #555;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.pasajero-boleta ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  color: #444;
+}
+
+.pasajero-boleta li {
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.subtotal-eq {
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.sin-eq-text {
+  font-size: 0.85rem;
+  color: #999;
+  font-style: italic;
+  margin: 0;
+}
+
+.boleta-total-row {
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9fafb;
+  font-size: 1rem;
+}
+
+.boleta-total-row strong {
+  font-size: 1.4rem;
+  color: #16a34a;
+}
+
+.btn-nueva {
+  background: #3a86ff;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ── Utils ── */
+.btn-back {
+  background: transparent;
+  border: none;
+  color: #3a86ff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0;
+  font-weight: 600;
+}
+
+.loading {
+  text-align: center;
+  color: #888;
+  padding: 40px;
+}
